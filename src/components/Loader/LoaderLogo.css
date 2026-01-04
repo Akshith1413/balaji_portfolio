@@ -1,4 +1,153 @@
-.raw_logo {
-  height: 305;
-  width: 440;
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 12px;
+  padding: 12px;
+}
+
+.logo_hexagon {
+  width: 320px;
+  height: 320px;
+  max-width: 85vw;
+}
+
+.myHexagon {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: dash 2s linear forwards 0.5s;
+}
+
+.myHexagon2 {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: dash 2s linear forwards 0.7s;
+}
+
+.signature-svg {
+  margin-top: -8px;
+}
+
+.signature-text {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: draw 1.8s ease forwards 0.9s;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.signature-fill {
+  animation: fillIn 0.5s ease forwards 2.2s;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fillIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.letter_B {
+  opacity: 0;
+  animation: fadein 1s linear forwards 2s;
+}
+
+@keyframes dash {
+  from {
+    stroke-dashoffset: 800;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.typing-container {
+  overflow: hidden;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.typing-text {
+  font-size: 3rem;
+  font-weight: 600;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  white-space: nowrap;
+}
+
+.typed-name {
+  display: inline-block;
+}
+
+.cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 0.7s infinite;
+  color: inherit;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .typing-text {
+    font-size: 2.4rem;
+  }
+
+  .logo_hexagon {
+    width: 260px;
+    height: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .typing-text {
+    font-size: 2rem;
+  }
+
+  .logo_hexagon {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .typing-text {
+    font-size: 1.5rem;
+  }
+
+  .logo_hexagon {
+    width: 160px;
+    height: 160px;
+  }
 }
